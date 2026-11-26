@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STUDY MATE – QR code</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>body{font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;background:#f6f7fb;color:#16193a;text-align:center}
+.c{background:#fff;padding:28px;border-radius:20px;box-shadow:0 8px 40px #16193a1a;max-width:92vw}
+h1{margin:0 0 4px;font-size:24px}p{color:#5d6286;margin:4px 0 18px;word-break:break-all}
+#q{display:inline-block;padding:14px;background:#fff}button{margin-top:16px;padding:12px 20px;border:0;border-radius:12px;background:#3b3fd9;color:#fff;font-size:16px;font-weight:600;cursor:pointer}
+@media print{button{display:none}}</style></head>
+<body><div class="c"><h1>Scan to open STUDY MATE</h1><p id="u"></p><div id="q"></div><br>
+<button id="d">Download QR as PNG</button></div>
+<script>
+const url=location.origin+"/";document.getElementById("u").textContent=url;
+new QRCode(document.getElementById("q"),{text:url,width:360,height:360,colorDark:"#16193a",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.H});
+document.getElementById("d").onclick=()=>{const c=document.querySelector("#q canvas");const a=document.createElement("a");a.download="study-mate-qr.png";a.href=c.toDataURL("image/png");a.click()};
+</script></body></html>
